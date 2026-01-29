@@ -1,0 +1,83 @@
+{
+  "name": "cursor-like-editor",
+  "displayName": "Cursor-Like AI Editor",
+  "description": "AI-powered code editor with Cmd+K editing using local Ollama LLM",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursor-like-editor.editWithAI",
+        "title": "Edit with AI (Cmd+K)"
+      },
+      {
+        "command": "cursor-like-editor.acceptEdit",
+        "title": "Accept AI Suggestion"
+      },
+      {
+        "command": "cursor-like-editor.rejectEdit",
+        "title": "Reject AI Suggestion"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cursor-like-editor.editWithAI",
+        "key": "cmd+k",
+        "mac": "cmd+k",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "cursor-like-editor.acceptEdit",
+        "key": "tab",
+        "mac": "tab",
+        "when": "editorTextFocus && !editorHasSelection && !inSnippetMode && !suggestWidgetVisible"
+      },
+      {
+        "command": "cursor-like-editor.rejectEdit",
+        "key": "escape",
+        "mac": "escape",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Cursor-Like AI Editor",
+      "properties": {
+        "cursor-like-editor.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API base URL"
+        },
+        "cursor-like-editor.model": {
+          "type": "string",
+          "default": "deepseek-coder:6.7b",
+          "description": "Ollama model to use"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/node-fetch": "^2.6.13",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
+}
